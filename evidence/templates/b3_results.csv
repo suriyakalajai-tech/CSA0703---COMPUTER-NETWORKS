@@ -1,0 +1,7 @@
+test_id,medium,location_or_condition,band_ghz,signal_strength,negotiated_speed,duplex,delay_setting_ms,loss_setting_percent,rtt_avg_ms,packet_loss_percent,tcp_single_mbps,tcp_parallel_mbps,udp_offered_mbps,udp_jitter_ms,udp_loss_percent,provenance,notes
+1,wired,,,,,,,,,,,,,,,measured,
+2,wifi,near_ap,,,,,,,,,,,,,,measured,
+3,wifi,far_ap,,,,,,,,,,,,,,measured,
+4,simulated,,,,,,20,0,,,,,,,,simulated,
+5,simulated,,,,,,80,1,,,,,,,,simulated,
+6,simulated,,,,,,150,3,,,,,,,,simulated,
