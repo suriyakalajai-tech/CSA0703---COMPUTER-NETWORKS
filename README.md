@@ -29,10 +29,12 @@ Python 3.10+ is recommended. No third-party packages are required.
 ```bash
 python scripts/subnet_check.py
 python scripts/ping_summary.py
+python scripts/campus_topology_sim.py
+python scripts/b3_impairment_model.py
 python -m unittest discover -s tests -v
 ```
 
-Expected test result: all tests pass.
+Expected test result: 13 tests pass. The cloud-only B1/B2/B3 supplements are clearly labelled and do not replace student-device or Packet Tracer evidence.
 
 ## Student environment details
 
