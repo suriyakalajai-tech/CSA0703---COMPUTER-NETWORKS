@@ -6,7 +6,7 @@ Last prepared: 2026-12-29
 - [x] Part A1–A5 written responses and calculations
 - [x] A4 IPv4 subnet-check Python solution
 - [x] B1.4 ping-summary Python solution
-- [x] Automated unit tests
+- [x] Automated unit tests (9 tests; executed successfully with Python unittest on 2026-12-29)
 - [x] Campus hierarchical design diagram (Mermaid)
 - [x] Part B1–B4 procedures and evidence templates
 - [x] Windows evidence collection script
