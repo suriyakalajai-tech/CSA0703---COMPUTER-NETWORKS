@@ -44,5 +44,32 @@ class TestPingSummary(unittest.TestCase):
             summarise([])
 
 
+from scripts.campus_topology_sim import campus_tree, connected, remove_link, star_topology
+from scripts.b3_impairment_model import estimate_rtt
+
+
+class TestCampusTopologySimulation(unittest.TestCase):
+    def test_star_endpoint_failure_is_local(self):
+        graph = star_topology()
+        remove_link(graph, "SW-LAB", "PC1")
+        self.assertFalse(connected(graph, "PC1", "PRINTER"))
+        self.assertTrue(connected(graph, "PC2", "PRINTER"))
+
+    def test_single_homed_building_failure(self):
+        graph = campus_tree()
+        remove_link(graph, "CORE", "LIB-DIST")
+        self.assertFalse(connected(graph, "LIB-PC", "FILE-SERVER"))
+        self.assertTrue(connected(graph, "ADMIN-PC", "FILE-SERVER"))
+
+
+class TestB3AnalyticalModel(unittest.TestCase):
+    def test_symmetric_delay_assumption(self):
+        self.assertEqual(estimate_rtt(80), 160)
+
+    def test_negative_delay_rejected(self):
+        with self.assertRaises(ValueError):
+            estimate_rtt(-1)
+
+
 if __name__ == "__main__":
     unittest.main()
