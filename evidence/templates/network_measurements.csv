@@ -1,0 +1,7 @@
+test_id,time_of_day,destination,destination_location,command,packets_sent,packets_received,packet_loss_percent,min_rtt_ms,avg_rtt_ms,max_rtt_ms,tracert_file,link_type,notes
+1,morning,LOCAL_GATEWAY,local,,,,,,,,,,,
+2,morning,INDIA_REMOTE,other Indian city,,,,,,,,,,,
+3,morning,INTERNATIONAL,outside India,,,,,,,,,,,
+4,evening,LOCAL_GATEWAY,local,,,,,,,,,,,
+5,evening,INDIA_REMOTE,other Indian city,,,,,,,,,,,
+6,evening,INTERNATIONAL,outside India,,,,,,,,,,,
