@@ -19,7 +19,10 @@ if __name__ == "__main__":
     print(f"packet loss {loss:.1f} %")
     print(f"average RTT {average:.2f} ms")
 
-    changed = [5.0 if sample is None else sample for sample in RTT_MS]
+    # The assignment asks to replace exactly one lost probe.
+    changed = list(RTT_MS)
+    first_missing = changed.index(None)
+    changed[first_missing] = 5.0
     changed_loss, changed_average = summarise(changed)
     print(f"after replacing one lost sample: packet loss {changed_loss:.1f} %")
     print(f"average RTT {changed_average:.2f} ms")
