@@ -443,3 +443,50 @@ For a one-year wireless-bridge interim approach, require clear line of sight/Fre
 - [ ] Review the report and ensure all evidence is present before submission.
 
 **Document formatting for Word export:** Times New Roman throughout; 12-pt black justified body text; A4 pages; approximately 1-inch margins; 1.15 line spacing; black bold headings; code in Consolas; clear tables; page numbers; diagrams only where technically useful.
+
+
+---
+
+# SUPPLEMENTARY CLOUD-WORKSPACE EXECUTION RECORD (2026-12-29)
+
+This supplement was added after attempting to execute the practical work in the available cloud workspace. It must be kept distinct from measurements on the student's own Windows 11 computer.
+
+## B1 — Available environment inspection
+
+The available execution host was Linux 6.18.64 x86_64 with Python 3.13.5. Its visible virtual interface was eth0, UP, with address 172.26.39.221/22; the connected subnet was 172.26.36.0/22, default gateway 172.26.36.1 and configured DNS resolver 168.63.129.16.
+
+The ping utility could not open a raw socket (Operation not permitted). A traceroute to 1.1.1.1 displayed the virtual gateway repeatedly and did not provide a reliable end-to-end route trace. A TCP connection to 1.1.1.1:443 was refused and DNS resolution for www.google.com failed. iperf3, Wireshark/tshark and Cisco Packet Tracer were not installed. No physical Wi-Fi adapter or signal data was exposed.
+
+**Interpretation:** This is an actual snapshot of the isolated cloud execution environment only. It is not the student's Windows 11 configuration or campus/home network. It supplies no valid end-to-end RTT, packet-loss, throughput or Wi-Fi measurement. Full details are in `evidence/cloud_workspace_observations.md`.
+
+## B2 — Executed logical topology simulation
+
+A Python graph-connectivity simulator was executed for a switched star and a simplified hierarchical campus tree. The test showed:
+- Before failure, PC1 could reach the printer.
+- Removing PC1's access cable isolated PC1 while PC2 retained connectivity to the printer.
+- The campus tree initially connected the administration PC to the file server.
+- Removing the single library uplink isolated the library branch while the administration branch remained connected.
+
+This is a logical connectivity simulation, not Cisco Packet Tracer. It does not produce a native .pkt project, Ethernet frames, VLAN/CLI configuration, routing protocol behaviour or Packet Tracer screenshots. See `PartB/B2/CLOUD_LOGICAL_SIMULATION.md`.
+
+## B3 — Executed analytical delay/loss model
+
+A small Python model was executed using an explicitly symmetric one-way-delay assumption. It calculated assumed RTT values of 40 ms for 20-ms one-way delay, 160 ms for 80-ms one-way delay and 300 ms for 150-ms one-way delay. The listed 0%, 1% and 3% loss values are scenario inputs only.
+
+No packets were delayed or dropped. These are analytical calculations, not measured ping results, throughput results or a real impairment experiment. See `PartB/B3/CLOUD_ANALYTICAL_MODEL.md`.
+
+## Expanded automated testing
+
+The repository now contains 13 automated unit tests covering subnet membership, invalid IP handling, ping-sample calculations, topology failure isolation and the analytical RTT calculation. The complete suite executed successfully: **13 tests passed**.
+
+## Remaining authentic evidence
+
+The following still require a real Windows 11 device, a permitted network endpoint or Cisco Packet Tracer:
+- Student-device `ipconfig /all`, adapter state and negotiated link speed.
+- Real ping and traceroute tests to the specified destinations at the required time windows.
+- Real iperf3 TCP/UDP measurements where an approved second endpoint exists.
+- Wired-versus-Wi-Fi signal and throughput measurements.
+- Native Packet Tracer .pkt file and screenshots/PDUs.
+- Actual controlled delay/loss experiments in an isolated network emulator or lab.
+
+Do not describe this supplementary cloud evidence as satisfying those device-specific requirements.
