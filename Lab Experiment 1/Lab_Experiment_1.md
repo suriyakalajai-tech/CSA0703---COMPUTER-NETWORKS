@@ -13,7 +13,7 @@ To build a small Local Area Network (LAN) in Cisco Packet Tracer using a hub and
 ## Network Topology
 Two PCs connect to Hub0. Hub0 connects to Switch0, and the other two PCs connect directly to Switch0.
 
-> **Screenshot to be added:** Network topology.
+![Network topology](Screenshots/01-Network-Topology.png)
 
 ## IP Address Configuration
 Configure the PCs with static IPv4 addresses in the same subnet.
@@ -49,16 +49,14 @@ The default gateway can remain `0.0.0.0` because all devices are in the same loc
 10. Inspect the dynamically learned MAC addresses and the switch ports listed in the output.
 
 ## Ping Test – Actual Output
-The ping tests should show successful replies from the destination PCs. Capture the actual Command Prompt output and add it to the **Screenshots** folder.
+The following screenshot shows successful ping replies between the PCs, with no packet loss.
+
+![Ping test results](Screenshots/02-Ping-Test-Results.png)
 
 ## Switch MAC Address Table – Actual Output
-The switch dynamically learns MAC addresses from connected PCs. Entries associated with devices behind the hub appear on the hub-facing switch port; directly connected PCs appear on their respective switch ports. Capture the actual CLI output and add it to the **Screenshots** folder.
+The switch dynamically learns MAC addresses from connected PCs. Entries associated with devices behind the hub appear on the hub-facing switch port; directly connected PCs appear on their respective switch ports.
+
+![Switch MAC address table](Screenshots/03-MAC-Address-Table.png)
 
 ## Result
 The LAN was created successfully in Cisco Packet Tracer. IPv4 addresses were configured, connectivity was verified using ping, and the switch's dynamic MAC address table was displayed successfully.
-
-## Screenshots
-Place the experiment screenshots in the **Screenshots** folder. Suggested filenames:
-- `topology.png`
-- `ping-test.png`
-- `mac-address-table.png`
